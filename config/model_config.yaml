@@ -1,0 +1,22 @@
+# Model configuration
+
+model:
+  type: "lightweight"  # "lightweight" or "compact"
+  embed_dim: 16  # Embedding dimension (8-16 for speed)
+  mlp_dims: [256, 128]  # MLP hidden dimensions
+  dropout: 0.1  # Dropout rate (only during training)
+  batch_norm: true  # Use batch normalization
+
+# Model variants
+variants:
+  lightweight:
+    embed_dim: 16
+    mlp_dims: [256, 128]
+    dropout: 0.1
+    batch_norm: true
+
+  compact:
+    embed_dim: 8
+    mlp_dims: [128]
+    dropout: 0.1
+    batch_norm: false

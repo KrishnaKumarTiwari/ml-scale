@@ -1,0 +1,54 @@
+# Training configuration
+
+model:
+  type: "lightweight"
+  embed_dim: 16
+  mlp_dims: [256, 128]
+  dropout: 0.1
+
+training:
+  batch_size: 256
+  num_epochs: 20
+  learning_rate: 0.001
+  weight_decay: 0.00001
+  early_stopping_patience: 5
+  num_workers: 4
+
+loss:
+  type: "weighted_bce"  # "bce", "weighted_bce", or "focal"
+  pos_weight: 10.0  # Weight for positive class (fraud)
+  focal_alpha: 0.25  # Focal loss alpha
+  focal_gamma: 2.0  # Focal loss gamma
+
+semi_supervised:
+  enabled: true
+  num_iterations: 3
+  confidence_threshold_high: 0.9
+  confidence_threshold_low: 0.1
+
+optimizer:
+  type: "adamw"
+  lr: 0.001
+  weight_decay: 0.00001
+  betas: [0.9, 0.999]
+
+scheduler:
+  type: "cosine"  # "step", "cosine", or "plateau"
+  warmup_epochs: 2
+
+data:
+  train_split: 0.8
+  val_split: 0.1
+  test_split: 0.1
+  fraud_rate: 0.05
+  labeled_rate: 0.3
+
+checkpoint:
+  save_dir: "./checkpoints"
+  save_best: true
+  save_latest: true
+
+logging:
+  log_dir: "./logs"
+  log_interval: 100  # Log every N batches
+  tensorboard: true
