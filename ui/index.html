@@ -4,6 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Fraud Detection System</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
     <style>
         * {
             margin: 0;
@@ -12,171 +13,261 @@
         }
 
         body {
-            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            background: linear-gradient(135deg, #fafafa 0%, #f5f5f5 100%);
             min-height: 100vh;
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            padding: 20px;
+            padding: 40px 20px;
+            color: #1a1a1a;
         }
 
         .container {
-            background: white;
-            border-radius: 20px;
-            padding: 40px;
-            max-width: 1200px;
-            width: 100%;
-            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+            max-width: 1400px;
+            margin: 0 auto;
         }
 
+        /* Header */
         .header {
+            background: linear-gradient(135deg, #1a1a1a 0%, #2d2d2d 100%);
+            border-radius: 16px;
+            padding: 60px 40px;
             text-align: center;
             margin-bottom: 40px;
+            box-shadow: 0 8px 32px rgba(0,0,0,0.08);
         }
 
         .header h1 {
             font-size: 3rem;
-            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-            margin-bottom: 10px;
+            font-weight: 700;
+            color: #ffffff;
+            margin-bottom: 16px;
+            letter-spacing: -0.02em;
         }
 
         .header p {
-            color: #666;
-            font-size: 1.2rem;
+            font-size: 1.25rem;
+            color: #b4b4b4;
+            font-weight: 400;
         }
 
+        /* Metrics */
+        .metrics {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+            margin-bottom: 40px;
+        }
+
+        .metric-card {
+            background: white;
+            border-radius: 12px;
+            padding: 30px;
+            box-shadow: 0 2px 12px rgba(0,0,0,0.04);
+            border: 1px solid #e8e8e8;
+            text-align: center;
+            transition: all 0.3s ease;
+        }
+
+        .metric-card:hover {
+            box-shadow: 0 8px 24px rgba(0,0,0,0.08);
+            transform: translateY(-4px);
+        }
+
+        .metric-value {
+            font-size: 2.5rem;
+            font-weight: 700;
+            color: #1a1a1a;
+            margin-bottom: 8px;
+            letter-spacing: -0.02em;
+        }
+
+        .metric-label {
+            font-size: 0.875rem;
+            color: #6b6b6b;
+            font-weight: 500;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+        }
+
+        /* Cards */
         .cards {
             display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
             gap: 30px;
             margin-bottom: 40px;
         }
 
         .card {
-            background: #f8f9fa;
-            border-radius: 15px;
-            padding: 30px;
-            transition: transform 0.3s, box-shadow 0.3s;
-            border: 2px solid transparent;
+            background: white;
+            border-radius: 16px;
+            padding: 40px;
+            box-shadow: 0 2px 12px rgba(0,0,0,0.04);
+            border: 1px solid #e8e8e8;
+            transition: all 0.3s ease;
         }
 
         .card:hover {
-            transform: translateY(-5px);
-            box-shadow: 0 10px 30px rgba(102, 126, 234, 0.3);
-            border-color: #667eea;
+            box-shadow: 0 12px 32px rgba(0,0,0,0.12);
+            transform: translateY(-6px);
         }
 
         .card-icon {
             font-size: 3rem;
-            margin-bottom: 15px;
+            margin-bottom: 20px;
         }
 
         .card h3 {
-            color: #333;
-            margin-bottom: 15px;
             font-size: 1.5rem;
+            font-weight: 600;
+            color: #1a1a1a;
+            margin-bottom: 16px;
+            letter-spacing: -0.01em;
         }
 
         .card p {
-            color: #666;
+            font-size: 1rem;
+            color: #6b6b6b;
             line-height: 1.6;
-            margin-bottom: 20px;
+            margin-bottom: 24px;
         }
 
         .card ul {
             list-style: none;
-            margin-bottom: 20px;
+            margin-bottom: 24px;
         }
 
         .card ul li {
-            padding: 8px 0;
-            color: #555;
+            padding: 10px 0;
+            color: #4a4a4a;
+            font-size: 0.95rem;
+            display: flex;
+            align-items: center;
         }
 
         .card ul li:before {
-            content: "✓ ";
-            color: #667eea;
+            content: "✓";
+            color: #10b981;
             font-weight: bold;
-            margin-right: 8px;
+            margin-right: 12px;
+            font-size: 1.1rem;
         }
 
+        /* Buttons */
         .btn {
             display: inline-block;
-            padding: 12px 30px;
-            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            padding: 14px 32px;
+            background: linear-gradient(135deg, #1a1a1a 0%, #2d2d2d 100%);
             color: white;
             text-decoration: none;
-            border-radius: 25px;
-            font-weight: bold;
-            transition: transform 0.3s, box-shadow 0.3s;
+            border-radius: 8px;
+            font-weight: 600;
+            font-size: 1rem;
+            transition: all 0.2s ease;
+            letter-spacing: 0.02em;
         }
 
         .btn:hover {
-            transform: scale(1.05);
-            box-shadow: 0 5px 20px rgba(102, 126, 234, 0.4);
+            background: linear-gradient(135deg, #2d2d2d 0%, #1a1a1a 100%);
+            box-shadow: 0 4px 16px rgba(0,0,0,0.2);
+            transform: translateY(-2px);
         }
 
         .btn-secondary {
             background: white;
-            color: #667eea;
-            border: 2px solid #667eea;
+            color: #1a1a1a;
+            border: 2px solid #e0e0e0;
+            margin-left: 12px;
         }
 
+        .btn-secondary:hover {
+            background: #fafafa;
+            border-color: #1a1a1a;
+            box-shadow: 0 4px 16px rgba(0,0,0,0.08);
+        }
+
+        /* Code block */
+        .code-block {
+            background: #1a1a1a;
+            color: #e2e8f0;
+            padding: 20px;
+            border-radius: 8px;
+            font-family: 'Monaco', 'Courier New', monospace;
+            font-size: 0.9rem;
+            overflow-x: auto;
+            margin: 20px 0;
+        }
+
+        /* Features */
         .features {
             display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
             gap: 20px;
-            margin-top: 40px;
+            margin-bottom: 40px;
         }
 
         .feature {
-            padding: 20px;
-            background: #f0f2f6;
-            border-radius: 10px;
+            background: white;
+            border-radius: 12px;
+            padding: 30px;
             text-align: center;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.04);
+            border: 1px solid #e8e8e8;
         }
 
         .feature h4 {
-            color: #667eea;
-            margin-bottom: 10px;
+            font-size: 1.1rem;
+            font-weight: 600;
+            color: #1a1a1a;
+            margin-bottom: 8px;
         }
 
+        .feature p {
+            font-size: 0.95rem;
+            color: #6b6b6b;
+        }
+
+        /* Section header */
+        .section-header {
+            font-size: 1.75rem;
+            font-weight: 600;
+            color: #1a1a1a;
+            margin: 50px 0 24px 0;
+            text-align: center;
+            letter-spacing: -0.01em;
+        }
+
+        /* Footer */
         .footer {
             text-align: center;
-            margin-top: 40px;
-            padding-top: 20px;
-            border-top: 2px solid #e0e0e0;
-            color: #666;
+            margin-top: 60px;
+            padding-top: 40px;
+            border-top: 1px solid #e0e0e0;
+            color: #6b6b6b;
         }
 
-        .metrics {
-            display: flex;
-            justify-content: space-around;
-            margin: 30px 0;
+        .footer p {
+            margin: 8px 0;
+            font-size: 0.95rem;
         }
 
-        .metric {
-            text-align: center;
+        .footer a {
+            color: #1a1a1a;
+            text-decoration: none;
+            font-weight: 500;
+            transition: color 0.2s;
         }
 
-        .metric-value {
-            font-size: 2rem;
-            font-weight: bold;
-            color: #667eea;
+        .footer a:hover {
+            color: #4a4a4a;
         }
 
-        .metric-label {
-            color: #666;
-            font-size: 0.9rem;
-            margin-top: 5px;
-        }
-
+        /* Responsive */
         @media (max-width: 768px) {
             .header h1 {
                 font-size: 2rem;
+            }
+
+            .header p {
+                font-size: 1rem;
             }
 
             .cards {
@@ -184,48 +275,54 @@
             }
 
             .metrics {
-                flex-direction: column;
-                gap: 20px;
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .features {
+                grid-template-columns: 1fr;
             }
         }
     </style>
 </head>
 <body>
     <div class="container">
+        <!-- Header -->
         <div class="header">
             <h1>🛡️ Fraud Detection System</h1>
-            <p>AI-Powered Real-Time Fraud Detection for AdTech</p>
+            <p>Real-time fraud detection powered by Deep Factorization Machines</p>
         </div>
 
+        <!-- Metrics -->
         <div class="metrics">
-            <div class="metric">
+            <div class="metric-card">
                 <div class="metric-value">100K+</div>
                 <div class="metric-label">QPS Throughput</div>
             </div>
-            <div class="metric">
+            <div class="metric-card">
                 <div class="metric-value">&lt; 5ms</div>
                 <div class="metric-label">P99 Latency</div>
             </div>
-            <div class="metric">
-                <div class="metric-value">4+</div>
-                <div class="metric-label">Fraud Types</div>
+            <div class="metric-card">
+                <div class="metric-value">4 Types</div>
+                <div class="metric-label">Fraud Detection</div>
             </div>
-            <div class="metric">
-                <div class="metric-value">99%+</div>
+            <div class="metric-card">
+                <div class="metric-value">99.45%</div>
                 <div class="metric-label">Accuracy</div>
             </div>
         </div>
 
+        <!-- Main Cards -->
         <div class="cards">
             <div class="card">
                 <div class="card-icon">🌐</div>
                 <h3>Interactive Web UI</h3>
-                <p>Beautiful Streamlit interface for live fraud detection and analytics.</p>
+                <p>Professional Streamlit interface with real-time fraud detection and comprehensive analytics dashboard.</p>
                 <ul>
-                    <li>Real-time fraud checking</li>
-                    <li>Analytics dashboard</li>
-                    <li>System monitoring</li>
-                    <li>Visual risk gauges</li>
+                    <li>Live fraud detection with risk gauges</li>
+                    <li>Advanced analytics and visualizations</li>
+                    <li>System performance monitoring</li>
+                    <li>Model information and specs</li>
                 </ul>
                 <a href="http://localhost:8501" class="btn" target="_blank">Open Web UI</a>
             </div>
@@ -233,57 +330,73 @@
             <div class="card">
                 <div class="card-icon">📖</div>
                 <h3>API Documentation</h3>
-                <p>Comprehensive REST API with interactive Swagger documentation.</p>
+                <p>Comprehensive REST API with interactive Swagger documentation and code examples.</p>
                 <ul>
-                    <li>Try endpoints live</li>
-                    <li>Request/response examples</li>
-                    <li>Schema definitions</li>
-                    <li>Code samples</li>
+                    <li>Try endpoints interactively</li>
+                    <li>Complete request/response schemas</li>
+                    <li>Code samples (Python, cURL, JS)</li>
+                    <li>ReDoc alternative view</li>
                 </ul>
                 <a href="http://localhost:8000/docs" class="btn" target="_blank">Swagger UI</a>
-                <a href="http://localhost:8000/redoc" class="btn btn-secondary" target="_blank" style="margin-left: 10px;">ReDoc</a>
+                <a href="http://localhost:8000/redoc" class="btn btn-secondary" target="_blank">ReDoc</a>
             </div>
 
             <div class="card">
                 <div class="card-icon">⚡</div>
                 <h3>Quick Start</h3>
-                <p>Get started in seconds with our automated launcher.</p>
+                <p>Launch the entire system with one command. Everything pre-configured and ready to go.</p>
                 <ul>
-                    <li>One-click deployment</li>
-                    <li>Auto-configured services</li>
-                    <li>Redis + API + UI</li>
-                    <li>Production ready</li>
+                    <li>Automated Redis setup</li>
+                    <li>FastAPI server launch</li>
+                    <li>Streamlit UI deployment</li>
+                    <li>Health checks included</li>
                 </ul>
-                <pre style="background: #2d3748; color: #e2e8f0; padding: 15px; border-radius: 8px; font-size: 0.85rem; overflow-x: auto;">./scripts/launch_all.sh</pre>
+                <div class="code-block">./scripts/launch_all.sh</div>
             </div>
         </div>
+
+        <!-- System Features -->
+        <div class="section-header">System Specifications</div>
 
         <div class="features">
             <div class="feature">
-                <h4>🤖 Deep FM Model</h4>
-                <p>26.5M parameters, 101MB</p>
+                <h4>🤖 Deep FM Architecture</h4>
+                <p>26.5M parameters, 101MB model size</p>
             </div>
             <div class="feature">
-                <h4>🎯 51 Features</h4>
-                <p>6 feature groups</p>
+                <h4>🎯 Feature Engineering</h4>
+                <p>51 features across 6 groups</p>
             </div>
             <div class="feature">
-                <h4>🚀 Sub-ms Latency</h4>
-                <p>0.067ms P95 on CPU</p>
+                <h4>🚀 Ultra-Low Latency</h4>
+                <p>0.073ms P99 on CPU</p>
             </div>
             <div class="feature">
                 <h4>🐳 Docker Ready</h4>
-                <p>Full containerization</p>
+                <p>Full containerization support</p>
+            </div>
+            <div class="feature">
+                <h4>📊 Prometheus Metrics</h4>
+                <p>Complete monitoring setup</p>
+            </div>
+            <div class="feature">
+                <h4>🔄 Semi-Supervised</h4>
+                <p>Pseudo-labeling training</p>
             </div>
         </div>
 
+        <!-- Footer -->
         <div class="footer">
-            <p><strong>Fraud Detection System v1.0</strong></p>
-            <p>Built with PyTorch • FastAPI • Streamlit • Redis</p>
-            <p style="margin-top: 10px;">
-                <a href="README.md" style="color: #667eea; text-decoration: none;">📚 Documentation</a> •
-                <a href="UI_README.md" style="color: #667eea; text-decoration: none;">🎨 UI Guide</a> •
-                <a href="http://localhost:8000/health" style="color: #667eea; text-decoration: none;" target="_blank">💚 Health Status</a>
+            <p><strong>Fraud Detection System v1.0.0</strong></p>
+            <p>Built with PyTorch · FastAPI · Streamlit · Redis · Prometheus</p>
+            <p style="margin-top: 20px;">
+                <a href="README.md">📚 Documentation</a> ·
+                <a href="UI_README.md">🎨 UI Guide</a> ·
+                <a href="LAUNCH_GUIDE.md">🚀 Launch Guide</a> ·
+                <a href="http://localhost:8000/health" target="_blank">💚 Health Status</a>
+            </p>
+            <p style="margin-top: 30px; font-size: 0.875rem; color: #999;">
+                Powered by Deep Factorization Machines · Built with ❤️
             </p>
         </div>
     </div>
